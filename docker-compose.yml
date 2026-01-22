@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  fastapi_chatting_service:
+    container_name: "fastapi_chatting_service"
+    build: .
+    restart: unless-stopped
+    ports: 
+      - "8008:8008"
+    networks:
+      - collubi-backend-network
+
+networks:
+  collubi-backend-network:
+    external: true
