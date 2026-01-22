@@ -1,0 +1,22 @@
+name: CI Pipeline
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: self-hosted
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    # - name: Create .env file
+    #   run: |
+    #     sudo sh -c 'echo "DJANGO_SECRET_KEY=${{ secrets.DJANGO_SECRET_KEY }}" > .env'
+
+    - name: Build and Run Docker compose
+      run: |
+        sudo docker compose down
+        sudo docker compose up --build -d
+
