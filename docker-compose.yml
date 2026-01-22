@@ -12,3 +12,4 @@ services:
 networks:
   collubi-backend-network:
     external: true
+
